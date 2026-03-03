@@ -102,9 +102,9 @@ export default function CreateOrder() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 p-4 dark:bg-slate-900">
-      <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-        <h2 className="mb-6 text-lg font-semibold text-slate-800 dark:text-slate-100">
+    <div className="min-h-screen bg-slate-100 p-3 sm:p-4 dark:bg-slate-900">
+      <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-800">
+        <h2 className="mb-5 text-base font-semibold text-slate-800 sm:text-lg dark:text-slate-100">
           Order Details
         </h2>
 
@@ -176,7 +176,7 @@ export default function CreateOrder() {
               Product Information
             </h3>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-200">
                   Product <span className="text-red-500">*</span>
@@ -259,7 +259,7 @@ export default function CreateOrder() {
             </div>
           </div>
 
-          <div className="grid gap-5 border-t pt-6 dark:border-slate-700 md:grid-cols-2">
+          <div className="grid gap-5 border-t pt-6 dark:border-slate-700 sm:grid-cols-2">
             <div>
               <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-200">
                 Order Date <span className="text-red-500">*</span>
@@ -292,7 +292,7 @@ export default function CreateOrder() {
           </div>
 
           <div className="border-t pt-6 dark:border-slate-700">
-            <div className="text-right text-xs font-medium text-slate-700 dark:text-slate-200">
+            <div className="text-left text-xs font-medium text-slate-700 sm:text-right dark:text-slate-200">
               Remaining Balance: ?{" "}
               {form.amount && form.advancePayment
                 ? Number(form.amount) - Number(form.advancePayment)
@@ -300,7 +300,7 @@ export default function CreateOrder() {
             </div>
             <button
               type="submit"
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-xs font-medium text-white transition hover:bg-indigo-700"
+              className="mt-3 w-full rounded-lg bg-indigo-600 px-5 py-2 text-xs font-medium text-white transition hover:bg-indigo-700 sm:mt-2 sm:w-auto"
             >
               Save Order
             </button>
@@ -309,8 +309,8 @@ export default function CreateOrder() {
       </div>
 
       {showAfterSavePopup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-lg dark:bg-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3">
+          <div className="w-full max-w-sm rounded-xl bg-white p-4 shadow-lg sm:p-6 dark:bg-slate-800">
             <h3 className="mb-4 text-sm font-semibold text-slate-800 dark:text-slate-100">
               Order saved successfully
             </h3>

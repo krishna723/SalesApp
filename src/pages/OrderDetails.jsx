@@ -1,7 +1,6 @@
 import { useParams } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
 import {
   CalendarDays,
   CircleDollarSign,
@@ -17,9 +16,9 @@ import { updateOrder } from "../features/orders/ordersSlice";
 export default function OrderDetails() {
   const dispatch = useDispatch();
   const { id } = useParams();
-  const [isOpen, setIsOpen] = useState(false);
   const { orders, loading } = useSelector((state) => state.orders);
   const [order, setOrder] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [localLoading, setLocalLoading] = useState(false);
 
   const handleEditClick = (selectedOrder) => {
@@ -75,8 +74,8 @@ export default function OrderDetails() {
       : "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-200";
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 p-4 md:p-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+    <div className="mx-auto w-full max-w-6xl space-y-5 p-3 sm:p-4 md:space-y-6 md:p-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-700 dark:bg-slate-800">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="space-y-2">
             <p className="text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-300">
@@ -98,7 +97,7 @@ export default function OrderDetails() {
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
             <button
               onClick={() => handleEditClick(order)}
               className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs text-white shadow-sm transition hover:bg-indigo-700"
@@ -117,14 +116,14 @@ export default function OrderDetails() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+      <div className="grid gap-5 md:gap-6 lg:grid-cols-3">
+        <div className="space-y-5 md:space-y-6 lg:col-span-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-700 dark:bg-slate-800">
             <h3 className="mb-4 text-xs font-semibold text-slate-900 dark:text-slate-100">
               Customer Details
             </h3>
 
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
               <InfoRow
                 icon={<User size={16} />}
                 label="Name"
@@ -141,12 +140,12 @@ export default function OrderDetails() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-700 dark:bg-slate-800">
             <h3 className="mb-4 text-xs font-semibold text-slate-900 dark:text-slate-100">
               Order Details
             </h3>
 
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
               <InfoRow label="Order ID" value={order.orderId || order.$id} />
               <InfoRow
                 icon={<Package size={16} />}
@@ -168,7 +167,7 @@ export default function OrderDetails() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-700 dark:bg-slate-800">
           <h3 className="mb-4 text-xs font-semibold text-slate-900 dark:text-slate-100">
             Payment Snapshot
           </h3>
@@ -177,18 +176,18 @@ export default function OrderDetails() {
             <InfoRow
               icon={<CircleDollarSign size={16} />}
               label="Total Amount"
-              value={`₹ ${amount.toFixed(2)}`}
+              value={`Rs ${amount.toFixed(2)}`}
             />
             <InfoRow
               label="Advance Paid"
-              value={`₹ ${advancePayment.toFixed(2)}`}
+              value={`Rs ${advancePayment.toFixed(2)}`}
             />
             <div className="rounded-xl bg-slate-100 p-4 dark:bg-slate-700/50">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-300">
                 Remaining Balance
               </p>
               <p className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-100">
-                ₹ {balance.toFixed(2)}
+                Rs {balance.toFixed(2)}
               </p>
             </div>
           </div>
@@ -230,10 +229,9 @@ function InfoRow({ icon, label, value }) {
         {icon}
         {label}
       </p>
-      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+      <p className="break-words text-xs font-semibold text-slate-900 dark:text-slate-100">
         {value}
       </p>
     </div>
   );
 }
-
