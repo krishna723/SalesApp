@@ -1,0 +1,15 @@
+src/
+│
+├── components/
+│   ├── Navbar.jsx
+│   ├── Sidebar.jsx
+│
+├── pages/
+│   ├── Login.jsx
+│   ├── Signup.jsx
+│   ├── Dashboard.jsx
+│   ├── CreateOrder.jsx
+│   ├── Orders.jsx
+│
+├── App.jsx
+├── main.jsx
