@@ -1,9 +1,13 @@
 import { NavLink } from "react-router-dom";
 import { LayoutDashboard, ShoppingCart, ListOrdered } from "lucide-react";
 
-export default function Sidebar() {
+export default function Sidebar({ onNavigate }) {
+  const handleNavigate = () => {
+    if (onNavigate) onNavigate();
+  };
+
   return (
-    <div className="h-screen w-57 border-r border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
+    <div className="h-screen w-56 border-r border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-800">
       <h2 className="mb-8 text-lg font-bold text-indigo-600">
         BD Printers
       </h2>
@@ -11,6 +15,7 @@ export default function Sidebar() {
       <nav className="space-y-2">
         <NavLink
           to="/dashboard"
+          onClick={handleNavigate}
           className={({ isActive }) =>
             `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium transition ${
               isActive
@@ -25,6 +30,7 @@ export default function Sidebar() {
 
         <NavLink
           to="/create-order"
+          onClick={handleNavigate}
           className={({ isActive }) =>
             `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium transition ${
               isActive
@@ -39,6 +45,7 @@ export default function Sidebar() {
 
         <NavLink
           to="/orders"
+          onClick={handleNavigate}
           className={({ isActive }) =>
             `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-medium transition ${
               isActive

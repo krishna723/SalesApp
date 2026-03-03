@@ -47,27 +47,27 @@ export default function Login({ theme, onToggleTheme }) {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-900">
+    <div className="relative flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-900">
       <button
         type="button"
         onClick={onToggleTheme}
-        className="absolute right-4 top-4 rounded-full border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
+        className="absolute right-4 top-4 rounded-full border border-slate-200 bg-white p-1.5 text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
         aria-label="Toggle theme"
       >
-        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
       </button>
       <form
         onSubmit={handleLogin}
-        className="w-96 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-800"
       >
-        <h2 className="mb-6 text-2xl font-bold text-slate-800 dark:text-slate-100">
+        <h2 className="mb-5 text-xl font-bold text-slate-800 dark:text-slate-100">
           Login
         </h2>
 
         <input
           type="email"
           placeholder="Email"
-          className="mb-4 w-full rounded-xl bg-slate-100 p-3 text-slate-900 outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-700 dark:text-slate-100"
+          className="mb-4 w-full rounded-xl bg-slate-100 p-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-700 dark:text-slate-100"
           value={email}
           onChange={(e)=>setEmail(e.target.value)}
           required
@@ -76,13 +76,13 @@ export default function Login({ theme, onToggleTheme }) {
         <input
           type="password"
           placeholder="Password"
-          className="mb-6 w-full rounded-xl bg-slate-100 p-3 text-slate-900 outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-700 dark:text-slate-100"
+          className="mb-5 w-full rounded-xl bg-slate-100 p-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-700 dark:text-slate-100"
           value={password}
           onChange={(e)=>setPassword(e.target.value)}
           required
         />
 
-        <button className="w-full bg-indigo-600 text-white p-3 rounded-xl hover:bg-indigo-700">
+        <button className="w-full rounded-xl bg-indigo-600 p-2.5 text-sm text-white hover:bg-indigo-700">
           Sign In
         </button>
         {error && <p className="text-red-500 mt-2">{error}</p>}

@@ -42,38 +42,38 @@ export default function Signup({ theme, onToggleTheme }) {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-gray-100 dark:bg-slate-900">
+    <div className="relative flex min-h-screen items-center justify-center bg-gray-100 px-4 dark:bg-slate-900">
       <button
         type="button"
         onClick={onToggleTheme}
-        className="absolute right-4 top-4 rounded-full border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
+        className="absolute right-4 top-4 rounded-full border border-slate-200 bg-white p-1.5 text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
         aria-label="Toggle theme"
       >
-        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
       </button>
-      <form onSubmit={handleSignup} className="w-96 rounded-lg bg-white p-8 shadow-md dark:bg-slate-800">
-        <h2 className="mb-6 text-center text-2xl font-bold dark:text-slate-100">Signup</h2>
+      <form onSubmit={handleSignup} className="w-full max-w-md rounded-lg bg-white p-5 shadow-md sm:p-8 dark:bg-slate-800">
+        <h2 className="mb-5 text-center text-xl font-bold dark:text-slate-100">Signup</h2>
 
         <input type="text"
          placeholder="Name" 
-         className="mb-4 w-full rounded border border-slate-300 bg-white p-2 text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100" 
+         className="mb-4 w-full rounded border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100" 
          value={name}
          onChange={(e)=>setName(e.target.value)}
          required  />
         <input type="email" 
         placeholder="Email" 
-        className="mb-4 w-full rounded border border-slate-300 bg-white p-2 text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100" 
+        className="mb-4 w-full rounded border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100" 
         value={email}
         onChange={(e)=>setEmail(e.target.value)}
         required />
         <input type="password" 
         placeholder="Password" 
-        className="mb-4 w-full rounded border border-slate-300 bg-white p-2 text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100" 
+        className="mb-4 w-full rounded border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100" 
         value={password}
         onChange={(e)=>setPassword(e.target.value)}
         required />
 
-        <button className="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">
+        <button className="w-full rounded bg-green-600 p-2 text-sm text-white hover:bg-green-700">
           Create Account
         </button>
         {error && <p className="text-red-500 mt-2">{error}</p>}
