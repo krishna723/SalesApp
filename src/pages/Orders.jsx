@@ -55,7 +55,7 @@ export default function Orders() {
 
   return (
     <>
-      <h1 className="mb-8 text-3xl font-bold text-slate-800 dark:text-slate-100">Orders</h1>
+      <h1 className="mb-5 text-xl font-bold text-slate-800 dark:text-slate-100">Orders</h1>
 
       <div className="mb-6 flex flex-col sm:flex-row gap-4 sm:items-center">
         {/* Search */}
@@ -64,7 +64,7 @@ export default function Orders() {
           placeholder="Search by customer, product, or status..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full max-w-md rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          className="w-full max-w-md rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         />
 
         {/* Status Filter */}
@@ -79,7 +79,7 @@ export default function Orders() {
               setSearchParams({ status: nextStatus });
             }
           }}
-          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         >
           <option value="all">All Orders</option>
           <option value="pending">Pending</option>
@@ -92,7 +92,7 @@ export default function Orders() {
             setLimit(Number(e.target.value));
             setPage(1);
           }}
-          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         >
           <option value={5}>5 / page</option>
           <option value={10}>10 / page</option>
@@ -102,18 +102,18 @@ export default function Orders() {
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
         
-        <table className="w-full text-sm">
+        <table className="w-full text-[11px] sm:text-xs">
           <thead className="bg-slate-50 text-slate-600 dark:bg-slate-700 dark:text-slate-200">
             <tr>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Order ID</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Customer</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Contact No</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Product</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Amount</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Delivery</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Aging</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Status</th>
-              <th className="whitespace-nowrap px-6 py-4 text-left">Action</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Order ID</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Customer</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Contact No</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Product</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Amount</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Delivery</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Aging</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Status</th>
+              <th className="whitespace-nowrap px-4 py-3 text-left sm:px-6 sm:py-4">Action</th>
             </tr>
           </thead>
               <tbody>
@@ -121,7 +121,7 @@ export default function Orders() {
         ? [...Array(5)].map((_, i) => (
             <tr key={i} className="animate-pulse border-t dark:border-slate-700">
               {[...Array(9)].map((_, j) => (
-                <td key={j} className="px-6 py-4">
+                <td key={j} className="px-4 py-3 sm:px-6 sm:py-4">
                   <div className="h-4 bg-slate-200 rounded w-full"></div>
                 </td>
               ))}
@@ -137,14 +137,14 @@ export default function Orders() {
                 }`}
                 onClick={() => navigate(`/orders/${order.$id}`)}
               >
-                <td className="whitespace-nowrap px-6 py-4">{order.orderId || order.$id}</td>
-                <td className="whitespace-nowrap px-6 py-4">{order.customer}</td>
-                <td className="whitespace-nowrap px-6 py-4">{order.contact || "-"}</td>
-                <td className="whitespace-nowrap px-6 py-4">{order.product}</td>
-                <td className="whitespace-nowrap px-6 py-4">${order.amount}</td>
-                <td className="whitespace-nowrap px-6 py-4">{order.deliveryDate}</td>
-                <td className="whitespace-nowrap px-6 py-4">{aging} days</td>
-                <td className="whitespace-nowrap px-6 py-4">
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">{order.orderId || order.$id}</td>
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">{order.customer}</td>
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">{order.contact || "-"}</td>
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">{order.product}</td>
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">${order.amount}</td>
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">{order.deliveryDate}</td>
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">{aging} days</td>
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-medium ${
                       order.status.toLowerCase() === "pending"
@@ -155,7 +155,7 @@ export default function Orders() {
                     {order.status}
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-6 py-4">
+                <td className="whitespace-nowrap px-4 py-3 sm:px-6 sm:py-4">
                   <Pencil
                     size={16}
                     className="text-slate-500 hover:text-indigo-600 dark:text-slate-300"
@@ -173,7 +173,7 @@ export default function Orders() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-xs text-slate-600 dark:text-slate-300">
           Page {page} of {totalPages} • Total {totalOrders} orders
         </p>
 
@@ -182,7 +182,7 @@ export default function Orders() {
             type="button"
             onClick={() => setPage((prev) => Math.max(1, prev - 1))}
             disabled={page === 1}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:text-slate-100"
+            className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:text-slate-100"
           >
             Previous
           </button>
@@ -192,7 +192,7 @@ export default function Orders() {
               key={pageNumber}
               type="button"
               onClick={() => setPage(pageNumber)}
-              className={`rounded-lg px-3 py-1.5 text-sm ${
+              className={`rounded-lg px-3 py-1.5 text-xs ${
                 pageNumber === page
                   ? "bg-indigo-600 text-white"
                   : "border border-slate-300 text-slate-700 dark:border-slate-600 dark:text-slate-100"
@@ -206,7 +206,7 @@ export default function Orders() {
             type="button"
             onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
             disabled={page === totalPages}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:text-slate-100"
+            className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:text-slate-100"
           >
             Next
           </button>
